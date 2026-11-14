@@ -5,17 +5,18 @@
 ```
 project/
 ├── apps/                    # 应用层
+├── docs/                    # 测试说明
 ├── internal/                # 配置包
 ├── packages/                # 内部包，exports 直指 src 源码
 │   ├── request/             # axios 请求客户端（拦截器 / 上传下载 / SSE）
 │   └── utils/               # 通用工具函数
-├── scripts/                 # gate
+└── scripts/                 # 检查入口与清理脚本
 ```
 
 ## 新增项目
 
 - 新增应用或共享包时，声明实际 workspace 依赖并接入适用的检查命令，见 [测试接入](docs/testing.md#新增应用或共享包)。
-- 项目专属 lint 规则放在项目内的 `.oxlintrc.json`，通过 `extends` 继承根配置；常规 lint 不传 `--config`，保留局部规则发现。
+- 项目专属 lint 规则放在项目内的 `.oxlintrc.json`，通过 `extends` 继承根配置；常规 lint 不传 `--config`，否则项目内的配置不生效。
 - 项目特有的使用、测试环境和排错说明放在所属 README；仅在有额外开发约束时添加局部 AGENTS.md。
 
 ## 验证改动
