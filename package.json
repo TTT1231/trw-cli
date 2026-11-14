@@ -34,7 +34,6 @@
     "scripts": {
         "build": "tsdown",
         "dev": "tsdown --watch",
-        "sync-template": "node scripts/sync-template.mjs",
         "prepublishOnly": "npm run build"
     },
     "dependencies": {

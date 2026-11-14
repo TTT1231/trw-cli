@@ -14,8 +14,8 @@ import {
     walkFiles,
 } from './fs'
 
-/** 模板与 CLI 的占位符契约，由 scripts/sync-template.mjs 在同步时写入：
- *  CLI 不感知模板源仓库的任何具体包名，只认占位符 */
+/** 模板与 CLI 的占位符契约：templates/ 下的文件需使用这些占位符，
+ *  根 package.json 的 name 写 "__NAME__"，子包 scope 写 __SCOPE__/ */
 const NAME_PLACEHOLDER = '"__NAME__"'
 const SCOPE_PLACEHOLDER = '__SCOPE__/'
 
