@@ -15,8 +15,8 @@ import {
 } from './fs'
 
 /** 模板与 CLI 的占位符契约：templates/ 下的文件需使用这些占位符，
- *  根 package.json 的 name 写 "__NAME__"，子包 scope 写 __SCOPE__/ */
-const NAME_PLACEHOLDER = '"__NAME__"'
+ *  项目名写 __NAME__，子包 scope 写 __SCOPE__/ */
+const NAME_PLACEHOLDER = '__NAME__'
 const SCOPE_PLACEHOLDER = '__SCOPE__/'
 
 export interface CreateOptions {
@@ -146,9 +146,13 @@ export async function runCreate(
     // 字节级复制，不做行尾转换，保持模板 .gitattributes 声明的 LF 规范形态
     copyDir(templateDir, rootDir)
 
+    // npm 打包时会丢弃 .gitignore，模板中存为 _gitignore，生成时还原
+    const gitignore = path.join(rootDir, '_gitignore')
+    if (fs.existsSync(gitignore)) fs.renameSync(gitignore, path.join(rootDir, '.gitignore'))
+
     // 还原占位符：包名与子包 scope
     const replacements: [string, string][] = [
-        [NAME_PLACEHOLDER, JSON.stringify(pkgName)],
+        [NAME_PLACEHOLDER, pkgName],
         [SCOPE_PLACEHOLDER, `${scope}/`],
     ]
     let touchedFiles = 0
